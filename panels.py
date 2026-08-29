@@ -189,6 +189,9 @@ async def appfolio_connect_panel(ctx, **kwargs) -> object:
         ui.Text(f"Vacancy snapshot -- {first.get('label') or first.get('vhost', '')}", variant="subtitle"),
         _snapshot_section(snapshot),
         ui.Divider(),
+        ui.Button("View portfolio health", variant="primary", size="sm", full_width=True,
+                  icon="Building2", on_click=ui.Call("__panel__appfolio_center")),
+        ui.Divider(),
         _settings_button(),
     ])
 
@@ -236,7 +239,30 @@ async def appfolio_center_panel(ctx, **kwargs) -> object:
     slot="center" panel is registered but the Panel app never fetches it
     at session-init without that flag. Text is the shared canonical
     wording -- must stay identical across every app in this situation."""
-    return ui.Empty(
-        message="Nothing to show here -- this app is managed entirely from the sidebar.",
-        icon="👈",
-    )
+    connections = await h._load_connections(ctx)
+    if not connections:
+        return ui.Empty(message="Connect an AppFolio account from the sidebar to see it here.", icon="🏢")
+
+    from schemas import AuditPortfolioHealthParams
+    conn_id = connections[0].get("id", "")
+    result = await h.audit_portfolio_health(ctx, AuditPortfolioHealthParams(connection_id=conn_id))
+    body: list[ui.UINode] = [ui.Text("Portfolio health", variant="subtitle")]
+    if result.success and result.data:
+        r = result.data
+        body.append(ui.Stats(children=[
+            ui.Stat(label="Vacant units", value=str(r.vacant_unit_count)),
+            ui.Stat(label="Overdue work orders", value=str(r.overdue_work_order_count)),
+            ui.Stat(label="Expiring leases", value=str(r.expiring_lease_count)),
+            ui.Stat(label="Delinquent tenants", value=str(r.delinquent_tenant_count)),
+        ]))
+        for f in r.findings[:15]:
+            color = {"high": "red", "medium": "yellow"}.get(f.severity, "gray")
+            body.append(ui.Stack(direction="h", gap=2, align="center", children=[
+                ui.Badge(label=(f.severity or "info").upper(), color=color),
+                ui.Text(f.category, variant="body"),
+                ui.Text(f.detail, variant="caption"),
+            ]))
+    else:
+        body.append(ui.Text("Could not load the portfolio health audit.", variant="caption"))
+
+    return ui.Stack(direction="v", gap=3, align="stretch", children=body)
