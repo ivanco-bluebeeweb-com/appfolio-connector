@@ -1,0 +1,18 @@
+{
+  "connect_appfolio": 0,
+  "disconnect_appfolio": 0,
+  "list_connections": 0,
+  "run_report": 8,
+  "list_report_catalog": 8,
+  "explain_report_fields": 8,
+  "list_records": 8,
+  "get_record": 8,
+  "list_resource_catalog": 8,
+  "get_vacancy_snapshot": 40,
+  "get_lease_expiration_report": 40,
+  "audit_portfolio_health": 40,
+  "create_record": 16,
+  "update_record": 16,
+  "bulk_update_records": 20,
+  "delete_record": 20
+}

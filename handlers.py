@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import uuid
+from decimal import Decimal, InvalidOperation
 
 import appfolio_client as ac
 import catalog_data as cat
@@ -603,15 +604,15 @@ async def audit_portfolio_health(ctx, params: AuditPortfolioHealthParams) -> Act
                 continue
             balance = r.get("Balance") or r.get("AmountDue") or 0
             try:
-                balance_val = float(balance)
-            except (TypeError, ValueError):
-                balance_val = 0.0
-            if balance_val > 0:
+                balance_value = Decimal(str(balance).replace(",", "").strip())
+            except (InvalidOperation, TypeError, ValueError):
+                balance_value = Decimal("0")
+            if balance_value > Decimal("0"):
                 delinquent_count += 1
                 findings.append(PortfolioAuditFinding(
                     category="delinquency", severity="high",
                     reference_id=str(r.get("Tenant") or r.get("TenantName") or ""),
-                    detail=f"{r.get('Tenant') or r.get('TenantName') or ''} owes {balance_val} at {r.get('Property') or r.get('PropertyName') or ''}.",
+                    detail=f"{r.get('Tenant') or r.get('TenantName') or ''} owes {balance_value} at {r.get('Property') or r.get('PropertyName') or ''}.",
                 ))
     except ac.ClientFail:
         pass
