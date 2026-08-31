@@ -58,6 +58,8 @@ class ProviderConnection(sdl.Entity):
 
 
 class ConnectionList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     connections: list[ProviderConnection] = Field(default_factory=list)
 
 
@@ -66,6 +68,7 @@ class DisconnectAppFolioParams(BaseModel):
 
 
 class DeleteResult(sdl.Entity):
+    title: str = ""
     deleted: bool = False
     id: str = ""
 
@@ -96,10 +99,14 @@ class RunReportParams(BaseModel):
 
 
 class ReportRow(sdl.Entity):
+    id: str = ""
+    title: str = ""
     fields: dict = Field(default_factory=dict)
 
 
 class ReportResult(sdl.Entity):
+    id: str = ""
+    title: str = ""
     report_name: str = ""
     rows: list[ReportRow] = Field(default_factory=list)
     row_count: int = 0
@@ -114,6 +121,8 @@ class ListReportCatalogParams(BaseModel):
 
 
 class ReportCatalogEntry(sdl.Entity):
+    id: str = ""
+    title: str = ""
     report_name: str = ""
     display_name: str = ""
     category: str = ""
@@ -121,6 +130,8 @@ class ReportCatalogEntry(sdl.Entity):
 
 
 class ReportCatalogList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     entries: list[ReportCatalogEntry] = Field(default_factory=list)
 
 
@@ -129,6 +140,8 @@ class ExplainReportFieldsParams(BaseModel):
 
 
 class ReportExplanation(sdl.Entity):
+    id: str = ""
+    title: str = ""
     report_name: str = ""
     display_name: str = ""
     category: str = ""
@@ -189,23 +202,30 @@ class BulkUpdateRecordsParams(BaseModel):
 
 
 class GenericRecord(sdl.Entity):
+    title: str = ""
     id: str = ""
     resource: str = ""
     fields: dict = Field(default_factory=dict)
 
 
 class GenericRecordList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     resource: str = ""
     items: list[GenericRecord] = Field(default_factory=list)
     row_count: int = 0
 
 
 class ActionResultEntity(sdl.Entity):
+    id: str = ""
+    title: str = ""
     ok: bool = False
     detail: str = ""
 
 
 class BulkActionResult(sdl.Entity):
+    id: str = ""
+    title: str = ""
     resource: str = ""
     updated_count: int = 0
     failed_ids: list[str] = Field(default_factory=list)
@@ -219,6 +239,8 @@ class ListResourceCatalogParams(BaseModel):
 
 
 class ResourceCatalogEntry(sdl.Entity):
+    id: str = ""
+    title: str = ""
     resource: str = ""
     category: str = ""
     supports_write: bool = False
@@ -226,6 +248,8 @@ class ResourceCatalogEntry(sdl.Entity):
 
 
 class ResourceCatalogList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     entries: list[ResourceCatalogEntry] = Field(default_factory=list)
 
 
@@ -240,6 +264,8 @@ class AuditPortfolioHealthParams(BaseModel):
 
 
 class PortfolioAuditFinding(sdl.Entity):
+    id: str = ""
+    title: str = ""
     category: str = ""
     severity: str = ""
     reference_id: str = ""
@@ -247,6 +273,7 @@ class PortfolioAuditFinding(sdl.Entity):
 
 
 class PortfolioAuditReport(sdl.Entity):
+    id: str = ""
     title: str = ""
     findings: list[PortfolioAuditFinding] = Field(default_factory=list)
     vacant_unit_count: int = 0
@@ -261,6 +288,8 @@ class GetLeaseExpirationReportParams(BaseModel):
 
 
 class LeaseExpirationRow(sdl.Entity):
+    id: str = ""
+    title: str = ""
     lease_id: str = ""
     property_name: str = ""
     unit_name: str = ""
@@ -269,6 +298,7 @@ class LeaseExpirationRow(sdl.Entity):
 
 
 class LeaseExpirationReport(sdl.Entity):
+    id: str = ""
     title: str = ""
     days_ahead: int = 0
     rows: list[LeaseExpirationRow] = Field(default_factory=list)
@@ -280,6 +310,7 @@ class GetVacancySnapshotParams(BaseModel):
 
 
 class VacancySnapshot(sdl.Entity):
+    id: str = ""
     title: str = ""
     total_units: int = 0
     vacant_units: int = 0
