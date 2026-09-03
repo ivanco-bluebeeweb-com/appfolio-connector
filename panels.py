@@ -42,8 +42,7 @@ def _settings_button() -> ui.UINode:
     """The one required secondary entry point into the settings screen --
     always the last element at the bottom of the sidebar."""
     return ui.Button(
-        "App settings", variant="secondary", size="sm", full_width=True,
-        icon="settings", on_click=ui.Call("__panel__appfolio_settings"),
+        "App settings", variant="secondary", size="sm", icon="settings", on_click=ui.Call("__panel__appfolio_settings"),
     )
 
 
@@ -94,7 +93,7 @@ def _connect_section() -> ui.UINode:
         ui.Button("How do I set this up?", variant="ghost", size="sm",
                   icon="HelpCircle",
                   on_click=ui.Call("__panel__appfolio_connect_help")),
-        ui.Button("Sign in with AppFolio (SSO / OAuth)", variant="primary", size="sm", full_width=True, icon="login"),
+        ui.Button("Sign in with AppFolio (SSO / OAuth)", variant="primary", size="sm", icon="login"),
         ui.Divider(),
         ui.Text("Or connect via Database / Reports API Key", variant="caption"),
         ui.Form(
@@ -192,8 +191,7 @@ async def appfolio_connect_panel(ctx, **kwargs) -> object:
         ui.Text(f"Vacancy snapshot -- {first.get('label') or first.get('vhost', '')}", variant="subtitle"),
         _snapshot_section(snapshot),
         ui.Divider(),
-        ui.Button("View portfolio health", variant="primary", size="sm", full_width=True,
-                  icon="Building2", on_click=ui.Call("__panel__appfolio_center")),
+        ui.Button("View portfolio health", variant="primary", size="sm", icon="Building2", on_click=ui.Call("__panel__appfolio_center")),
         ui.Divider(),
         _settings_button(),
     ])
