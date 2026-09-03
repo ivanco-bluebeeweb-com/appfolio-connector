@@ -94,6 +94,9 @@ def _connect_section() -> ui.UINode:
         ui.Button("How do I set this up?", variant="ghost", size="sm",
                   icon="HelpCircle",
                   on_click=ui.Call("__panel__appfolio_connect_help")),
+        ui.Button("Sign in with AppFolio (SSO / OAuth)", variant="primary", size="sm", full_width=True, icon="login"),
+        ui.Divider(),
+        ui.Text("Or connect via Database / Reports API Key", variant="caption"),
         ui.Form(
             action="connect_appfolio",
             submit_label="Verify and connect",
