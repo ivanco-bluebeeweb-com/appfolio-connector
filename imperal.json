@@ -1,6 +1,6 @@
 {
   "manifest_schema_version": 3,
-  "sdk_version": "5.13.0",
+  "sdk_version": "6.21.0",
   "app_id": "appfolio-connector",
   "version": "0.1.0",
   "name": "AppFolio",
@@ -202,6 +202,7 @@
             "type": "string"
           },
           "title": {
+            "default": "",
             "title": "Title",
             "type": "string"
           },
@@ -264,9 +265,6 @@
             "type": "boolean"
           }
         },
-        "required": [
-          "title"
-        ],
         "title": "DeleteResult",
         "type": "object",
         "x-sdl": "entity"
@@ -389,17 +387,12 @@
         },
         "properties": {
           "id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "integer"
-              }
-            ],
-            "title": "Id"
+            "default": "",
+            "title": "Id",
+            "type": "string"
           },
           "title": {
+            "default": "",
             "title": "Title",
             "type": "string"
           },
@@ -464,10 +457,6 @@
             "type": "array"
           }
         },
-        "required": [
-          "id",
-          "title"
-        ],
         "title": "ConnectionList",
         "type": "object",
         "x-sdl": "entity"
@@ -522,17 +511,12 @@
           "ReportRow": {
             "properties": {
               "id": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "integer"
-                  }
-                ],
-                "title": "Id"
+                "default": "",
+                "title": "Id",
+                "type": "string"
               },
               "title": {
+                "default": "",
                 "title": "Title",
                 "type": "string"
               },
@@ -595,10 +579,6 @@
                 "type": "object"
               }
             },
-            "required": [
-              "id",
-              "title"
-            ],
             "title": "ReportRow",
             "type": "object",
             "x-sdl": "entity"
@@ -606,17 +586,12 @@
         },
         "properties": {
           "id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "integer"
-              }
-            ],
-            "title": "Id"
+            "default": "",
+            "title": "Id",
+            "type": "string"
           },
           "title": {
+            "default": "",
             "title": "Title",
             "type": "string"
           },
@@ -696,10 +671,6 @@
             "type": "string"
           }
         },
-        "required": [
-          "id",
-          "title"
-        ],
         "title": "ReportResult",
         "type": "object",
         "x-sdl": "entity"
@@ -734,17 +705,12 @@
           "ReportCatalogEntry": {
             "properties": {
               "id": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "integer"
-                  }
-                ],
-                "title": "Id"
+                "default": "",
+                "title": "Id",
+                "type": "string"
               },
               "title": {
+                "default": "",
                 "title": "Title",
                 "type": "string"
               },
@@ -810,10 +776,6 @@
                 "type": "string"
               }
             },
-            "required": [
-              "id",
-              "title"
-            ],
             "title": "ReportCatalogEntry",
             "type": "object",
             "x-sdl": "entity"
@@ -821,17 +783,12 @@
         },
         "properties": {
           "id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "integer"
-              }
-            ],
-            "title": "Id"
+            "default": "",
+            "title": "Id",
+            "type": "string"
           },
           "title": {
+            "default": "",
             "title": "Title",
             "type": "string"
           },
@@ -896,10 +853,6 @@
             "type": "array"
           }
         },
-        "required": [
-          "id",
-          "title"
-        ],
         "title": "ReportCatalogList",
         "type": "object",
         "x-sdl": "entity"
@@ -934,17 +887,12 @@
       "return_schema": {
         "properties": {
           "id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "integer"
-              }
-            ],
-            "title": "Id"
+            "default": "",
+            "title": "Id",
+            "type": "string"
           },
           "title": {
+            "default": "",
             "title": "Title",
             "type": "string"
           },
@@ -1015,10 +963,6 @@
             "type": "boolean"
           }
         },
-        "required": [
-          "id",
-          "title"
-        ],
         "title": "ReportExplanation",
         "type": "object",
         "x-sdl": "entity"
@@ -1084,6 +1028,7 @@
                 "type": "string"
               },
               "title": {
+                "default": "",
                 "title": "Title",
                 "type": "string"
               },
@@ -1151,9 +1096,6 @@
                 "type": "object"
               }
             },
-            "required": [
-              "title"
-            ],
             "title": "GenericRecord",
             "type": "object",
             "x-sdl": "entity"
@@ -1161,17 +1103,12 @@
         },
         "properties": {
           "id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "integer"
-              }
-            ],
-            "title": "Id"
+            "default": "",
+            "title": "Id",
+            "type": "string"
           },
           "title": {
+            "default": "",
             "title": "Title",
             "type": "string"
           },
@@ -1246,10 +1183,6 @@
             "type": "integer"
           }
         },
-        "required": [
-          "id",
-          "title"
-        ],
         "title": "GenericRecordList",
         "type": "object",
         "x-sdl": "entity"
@@ -1301,6 +1234,7 @@
             "type": "string"
           },
           "title": {
+            "default": "",
             "title": "Title",
             "type": "string"
           },
@@ -1368,9 +1302,6 @@
             "type": "object"
           }
         },
-        "required": [
-          "title"
-        ],
         "title": "GenericRecord",
         "type": "object",
         "x-sdl": "entity"
@@ -1425,6 +1356,7 @@
             "type": "string"
           },
           "title": {
+            "default": "",
             "title": "Title",
             "type": "string"
           },
@@ -1492,9 +1424,6 @@
             "type": "object"
           }
         },
-        "required": [
-          "title"
-        ],
         "title": "GenericRecord",
         "type": "object",
         "x-sdl": "entity"
@@ -1555,6 +1484,7 @@
             "type": "string"
           },
           "title": {
+            "default": "",
             "title": "Title",
             "type": "string"
           },
@@ -1622,9 +1552,6 @@
             "type": "object"
           }
         },
-        "required": [
-          "title"
-        ],
         "title": "GenericRecord",
         "type": "object",
         "x-sdl": "entity"
@@ -1683,17 +1610,12 @@
       "return_schema": {
         "properties": {
           "id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "integer"
-              }
-            ],
-            "title": "Id"
+            "default": "",
+            "title": "Id",
+            "type": "string"
           },
           "title": {
+            "default": "",
             "title": "Title",
             "type": "string"
           },
@@ -1768,10 +1690,6 @@
             "type": "array"
           }
         },
-        "required": [
-          "id",
-          "title"
-        ],
         "title": "BulkActionResult",
         "type": "object",
         "x-sdl": "entity"
@@ -1825,6 +1743,7 @@
             "type": "string"
           },
           "title": {
+            "default": "",
             "title": "Title",
             "type": "string"
           },
@@ -1887,9 +1806,6 @@
             "type": "boolean"
           }
         },
-        "required": [
-          "title"
-        ],
         "title": "DeleteResult",
         "type": "object",
         "x-sdl": "entity"
@@ -1924,17 +1840,12 @@
           "ResourceCatalogEntry": {
             "properties": {
               "id": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "integer"
-                  }
-                ],
-                "title": "Id"
+                "default": "",
+                "title": "Id",
+                "type": "string"
               },
               "title": {
+                "default": "",
                 "title": "Title",
                 "type": "string"
               },
@@ -2000,10 +1911,6 @@
                 "type": "boolean"
               }
             },
-            "required": [
-              "id",
-              "title"
-            ],
             "title": "ResourceCatalogEntry",
             "type": "object",
             "x-sdl": "entity"
@@ -2011,17 +1918,12 @@
         },
         "properties": {
           "id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "integer"
-              }
-            ],
-            "title": "Id"
+            "default": "",
+            "title": "Id",
+            "type": "string"
           },
           "title": {
+            "default": "",
             "title": "Title",
             "type": "string"
           },
@@ -2086,10 +1988,6 @@
             "type": "array"
           }
         },
-        "required": [
-          "id",
-          "title"
-        ],
         "title": "ResourceCatalogList",
         "type": "object",
         "x-sdl": "entity"
@@ -2128,15 +2026,9 @@
       "return_schema": {
         "properties": {
           "id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "integer"
-              }
-            ],
-            "title": "Id"
+            "default": "",
+            "title": "Id",
+            "type": "string"
           },
           "title": {
             "default": "",
@@ -2212,9 +2104,6 @@
             "type": "number"
           }
         },
-        "required": [
-          "id"
-        ],
         "title": "VacancySnapshot",
         "type": "object",
         "x-sdl": "entity"
@@ -2255,17 +2144,12 @@
           "LeaseExpirationRow": {
             "properties": {
               "id": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "integer"
-                  }
-                ],
-                "title": "Id"
+                "default": "",
+                "title": "Id",
+                "type": "string"
               },
               "title": {
+                "default": "",
                 "title": "Title",
                 "type": "string"
               },
@@ -2348,10 +2232,6 @@
                 "type": "string"
               }
             },
-            "required": [
-              "id",
-              "title"
-            ],
             "title": "LeaseExpirationRow",
             "type": "object",
             "x-sdl": "entity"
@@ -2359,15 +2239,9 @@
         },
         "properties": {
           "id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "integer"
-              }
-            ],
-            "title": "Id"
+            "default": "",
+            "title": "Id",
+            "type": "string"
           },
           "title": {
             "default": "",
@@ -2440,9 +2314,6 @@
             "type": "array"
           }
         },
-        "required": [
-          "id"
-        ],
         "title": "LeaseExpirationReport",
         "type": "object",
         "x-sdl": "entity"
@@ -2483,17 +2354,12 @@
           "PortfolioAuditFinding": {
             "properties": {
               "id": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "integer"
-                  }
-                ],
-                "title": "Id"
+                "default": "",
+                "title": "Id",
+                "type": "string"
               },
               "title": {
+                "default": "",
                 "title": "Title",
                 "type": "string"
               },
@@ -2571,10 +2437,6 @@
                 "type": "string"
               }
             },
-            "required": [
-              "id",
-              "title"
-            ],
             "title": "PortfolioAuditFinding",
             "type": "object",
             "x-sdl": "entity"
@@ -2582,15 +2444,9 @@
         },
         "properties": {
           "id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "integer"
-              }
-            ],
-            "title": "Id"
+            "default": "",
+            "title": "Id",
+            "type": "string"
           },
           "title": {
             "default": "",
@@ -2678,9 +2534,6 @@
             "type": "integer"
           }
         },
-        "required": [
-          "id"
-        ],
         "title": "PortfolioAuditReport",
         "type": "object",
         "x-sdl": "entity"
@@ -2695,7 +2548,7 @@
   "signals": [],
   "schedules": [],
   "required_scopes": [],
-  "icon_size_bytes": 289,
+  "icon_size_bytes": 2084,
   "lifecycle": {
     "health_check": {
       "interval_sec": 60
@@ -2714,15 +2567,6 @@
   ],
   "panels": [
     {
-      "panel_id": "secrets",
-      "slot": "right",
-      "title": "Secrets",
-      "tree": {},
-      "icon": "KeyRound",
-      "refresh": "manual",
-      "center_overlay": false
-    },
-    {
       "panel_id": "appfolio_connect",
       "slot": "left",
       "title": "AppFolio",
@@ -2730,6 +2574,8 @@
       "icon": "🏢",
       "refresh": "manual",
       "center_overlay": false,
+      "stale_while_revalidate": true,
+      "cache_ttl": 60,
       "default_width": 320,
       "min_width": 260,
       "max_width": 420
@@ -2741,7 +2587,9 @@
       "tree": {},
       "icon": "",
       "refresh": "manual",
-      "center_overlay": true
+      "center_overlay": true,
+      "stale_while_revalidate": true,
+      "cache_ttl": 60
     },
     {
       "panel_id": "appfolio_center",
@@ -2750,7 +2598,9 @@
       "tree": {},
       "icon": "🏢",
       "refresh": "manual",
-      "center_overlay": true
+      "center_overlay": true,
+      "stale_while_revalidate": true,
+      "cache_ttl": 60
     },
     {
       "panel_id": "appfolio_settings",
@@ -2759,7 +2609,38 @@
       "tree": {},
       "icon": "",
       "refresh": "manual",
-      "center_overlay": false
+      "center_overlay": false,
+      "stale_while_revalidate": true,
+      "cache_ttl": 60
     }
-  ]
+  ],
+  "pricing": {
+    "model": "per_action",
+    "currency": "credits",
+    "monthly_price": 0,
+    "free_tools": [
+      "connect_appfolio",
+      "disconnect_appfolio",
+      "list_connections"
+    ],
+    "tool_prices": {
+      "connect_appfolio": 0,
+      "disconnect_appfolio": 0,
+      "list_connections": 0,
+      "run_report": 16,
+      "list_report_catalog": 8,
+      "explain_report_fields": 16,
+      "list_records": 8,
+      "get_record": 8,
+      "create_record": 16,
+      "update_record": 16,
+      "bulk_update_records": 20,
+      "delete_record": 16,
+      "list_resource_catalog": 8,
+      "get_vacancy_snapshot": 8,
+      "get_lease_expiration_report": 8,
+      "audit_portfolio_health": 20
+    },
+    "notes": "Standard platform scale {0, 8, 16, 20, 40}. 0 = access setup and harmless discovery. 8 = read/list/search. 16 = standard single mutation/CRUD. 20 = bulk or heavy audit operation."
+  }
 }
